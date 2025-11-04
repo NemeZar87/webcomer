@@ -1,0 +1,23 @@
+{% extends "pag_base.html" %}
+
+{% load static %}
+
+{% block titulo %}
+    <title>WebComer || Perfil de {{ usuario.username }}</title>
+{% endblock %}
+
+{% block cuerpo %}
+    <h2>Mi Perfil</h2>
+    <!-- Mostrar la foto actual -->
+
+    <a href="{{ perfil.foto_perfil.url }}"><img src="{{ perfil.foto_perfil.url }}" alt="Foto de perfil" width="150"></a>
+
+    <!-- Formulario para subir nueva foto -->
+    <form method="POST" enctype="multipart/form-data">
+        {% csrf_token %}
+        <!-- esto q esta abajo me da el la etiqueta y la url de la foto de perfil -->
+        {{ form.foto_perfil.label_tag }}
+        {{ form.foto_perfil }}
+        <button type="submit">Cambiar foto</button>
+    </form>
+{% endblock %}

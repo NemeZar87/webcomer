@@ -1,0 +1,31 @@
+{% extends "pag_base.html" %}
+{% load static %}
+
+    {% block titulo %}
+        <title>WebComer || Inicio de Sesión</title>
+    {% endblock %}
+
+{% block cuerpo %}
+<main>
+    <h2>Inicio de Sesión</h2>
+    <!-- inicio_sesion.html -->
+    <form method="post">
+        {% csrf_token %}
+        <fieldset>
+            <legend>Iniciar sesión</legend>
+            <!-- Ahora renderizás los campos normalmente -->
+            <label for="id_username">Usuario:</label>
+            <input type="text" name="username" id="id_username" value="{{ form.username.value|default:'' }}">
+
+            <label for="id_password">Contraseña:</label>
+            <input type="password" name="password" id="id_password">
+
+            <button type="submit">Iniciar sesión</button>
+                <!-- Mostrar errores si existen -->
+            {% if error %}
+                <p style="color: red;">{{ error }}</p>
+            {% endif %}
+        </fieldset>
+    </form>
+</main>
+{% endblock %}

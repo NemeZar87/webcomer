@@ -1,0 +1,145 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    {% block css_secundario %}
+    {% endblock %}
+
+    {% block cssbase %}
+    <link rel="stylesheet" href="{% static 'pag_base.css' %}">
+    {% endblock %}
+
+    
+    {% block titulo %}
+    <title>WebComer || Impulsa tu negocio</title>
+    {% endblock %}
+</head>
+
+<body>
+    {% block contenedor %}
+    
+    {% block mensaje %}
+    {% if messages %}
+    <!-- Mensajes del sistema -->
+    <div class="menssages-contenedor">
+        {% for message in messages %}
+            <div class="error-mensaje{{ message.tags }}">
+                {{ message }}
+            </div>
+        {% endfor %}
+    </div>
+    {% endif %}
+
+    <!-- Mostrar todos los errores al principio del formulario -->
+    {% if form.errors %}
+        <div class="form-errors-contenedor">
+            <ul>
+                {% for field in form %}
+                <!-- Recorre el form que es un diccionario y busca errores en cada campo -->
+                    {% for error in field.errors %}
+                    <!-- Muestra errores específicos del campo -->
+                        <li><strong>{{ field.label }}:</strong> {{ error }}</li>
+                    {% endfor %}
+                {% endfor %}
+                
+                <!-- Errores no asociados a un campo específico -->
+                {% for error in form.non_field_errors %}
+                    <li><strong>Error:</strong> {{ error }}</li>
+                {% endfor %}
+            </ul>
+        </div>
+    {% endif %}
+
+    <div class="errors-personalizados-contenedor">
+        {% if errors.items %}
+            {% for clave, error in errors.items %}
+                    <div class="error-mensaje">
+                        {{ error }}
+                    </div>
+                {% endfor %}
+        {% else %}
+            <div class="error-mensaje">
+                {{ errors }}
+            </div>
+        {% endif %}
+    </div>
+    {% endblock %}
+
+    {% block cabezera %}
+    
+    {% endblock %}
+
+    {% block navegacion %}
+    <header class="cotenedor-header">
+        <img src="{% static 'principal/imagenes/logowebcomer2.png' %}" alt="Logo de WebComer" class="logo">
+    
+        <nav class="menu-principal">
+            <ul class="menu-left">
+                <li><a href="{% url 'principal:inicio' %}">Inicio</a></li>
+                <li><a href="{% url 'principal:nosotros' %}">Nosotros</a></li>
+                <li><a href="{% url 'principal:contacto' %}">Contacto</a></li>
+            </ul>
+
+            <ul class="menu-right">
+                {% if user.is_authenticated %}
+                    <li>
+                        <p><a href="{% url 'cuenta:perfil' %}">{{ user.username }}</a></p>
+                        <a href="{% url 'cuenta:cerrar_sesion' %}">Cerrar sesión</a>
+                    </li>
+                {% else %}
+                    <li><a href="{% url 'cuenta:inicio_sesion' %}">Iniciar sesión</a></li>
+                    <li><a href="{% url 'cuenta:registro' %}">Registrarse</a></li>
+                    
+                {% endif %}
+                <li>
+                    {% if user.is_authenticated %}
+                        <img src="{{ perfil.foto_perfil.url }}" alt="Foto de perfil" class="avatar">
+                    {% else %}
+                        <img src="/media/fotos_perfil/default.jpg" alt="Foto de perfil" class="avatar">
+                    {% endif %}
+                </li>
+            </ul>
+        </nav>
+    </header>
+    {% endblock %}
+
+    {% block cuerpo %}
+    <section class="contenedor-principal">
+        
+    </section>
+    {% endblock %}
+
+    {% block pie%}
+    <footer class="footer">
+        <div class="footer-container">
+            <div>
+                <p>© 2025 WebComer. Todos los derechos reservados.</p>
+                <p>WebComer: Más visibilidad, más ventas, más crecimiento.</p>
+            </div>
+            <div class="social-icons">
+                <a href="https://www.facebook.com" target="_blank">
+                    <img src="https://cdn-icons-png.flaticon.com/512/145/145802.png" alt="Facebook">
+                </a>
+                <a href="https://www.twitter.com" target="_blank">
+                    <img src="https://cdn-icons-png.flaticon.com/512/145/145812.png" alt="Twitter">
+                </a>
+                <a href="https://www.instagram.com" target="_blank">
+                    <img src="https://cdn-icons-png.flaticon.com/512/2111/2111463.png" alt="Instagram">
+                </a>
+                <a href="https://www.linkedin.com" target="_blank">
+                    <img src="https://cdn-icons-png.flaticon.com/512/145/145807.png" alt="LinkedIn">
+                </a>
+            </div>
+        </div>
+    </footer>
+    {% endblock %}
+
+    {% block pie_js %}
+    {% endblock %}
+
+    {% endblock %}
+
+</body>
+</html>
