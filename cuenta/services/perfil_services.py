@@ -7,7 +7,7 @@ def actualizar_foto_perfil(perfil, nueva_foto, foto_vieja):
     """Actualiza la foto de perfil del usuario, eliminando la anterior si existe."""
     if nueva_foto:
         # Guardamos la ruta absoluta de la foto anterior si no es default
-        print(perfil.foto_perfil.name + " - print 1 verificar condicion")
+        print(perfil.foto_perfil.name + " - print 1 verificar condicion.")
         if perfil.foto_perfil.name != 'fotos_perfil/default.jpg':
             ruta_antigua = os.path.join(settings.MEDIA_ROOT, foto_vieja)
         else:

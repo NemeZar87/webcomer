@@ -8,8 +8,10 @@ https://docs.djangoproject.com/en/4.2/howto/deployment/wsgi/
 """
 
 import os
-
 from django.core.wsgi import get_wsgi_application
+
+# --- INYECCIÓN DE LA VARIABLE CRÍTICA ---
+os.environ['CONFIG_ENV'] = 'servidor'
 
 os.environ.setdefault('DJANGO_SETTINGS_MODULE', 'webcomer.settings')
 
